@@ -50,5 +50,5 @@ test("F02-TC02 | Leave all required fields empty", async ({ page }) => {
   await expect(dobError).toContainText("Date of birth is required.");
 
   const genderError = page.locator("#genderError");
-  await expect(genderError).toContainText("Gender is required.");
+  await expect(genderError).toContainText("Please select your gender.");
 });
