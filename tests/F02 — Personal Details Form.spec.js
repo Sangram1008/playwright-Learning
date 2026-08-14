@@ -16,7 +16,7 @@ const { test, expect } = require("@playwright/test");
 
 const url = "https://qaplayground.com/practice/forms";
 
-test("F02-TC01 | Enter all valid details", async ({ page }) => {
+test("F02-TC01 - Enter all valid details", async ({ page }) => {
   await page.goto(url);
 
   await page.locator("input#firstName").fill("John");
@@ -30,4 +30,25 @@ test("F02-TC01 | Enter all valid details", async ({ page }) => {
 
   const getSuccessPage = await page.locator("#personalResult");
   await expect(getSuccessPage).toContainText("Saved: John Doe");
+});
+
+test("F02-TC02 | Leave all required fields empty", async ({ page }) => {
+  await page.goto(url);
+
+  await page.locator("#personalSubmitBtn").click();
+
+  const firstNameError = page.locator("#firstNameError");
+  await expect(firstNameError).toContainText("First name is required.");
+
+  const lastNameError = page.locator("#lastNameError");
+  await expect(lastNameError).toContainText("Last name is required.");
+
+  const phoneError = page.locator("#phoneError");
+  await expect(phoneError).toContainText("Phone is required.");
+
+  const dobError = page.locator("#dobError");
+  await expect(dobError).toContainText("Date of birth is required.");
+
+  const genderError = page.locator("#genderError");
+  await expect(genderError).toContainText("Gender is required.");
 });
