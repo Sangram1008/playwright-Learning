@@ -12,6 +12,7 @@ class F02_PersonalDetails {
     this.femaleGenderCheckbox = page.locator("input#gender-female");
     this.otherGenderCheckbox = page.locator("input#gender-other");
     this.submitButton = page.locator("#personalSubmitBtn");
+    this.resetButton = page.locator("button[data-testid='btn-personal-reset']");
 
     this.getSuccessDetails = page.locator("#personalResult");
     this.firstNameError = page.locator("#firstNameError");
@@ -74,16 +75,19 @@ class F02_PersonalDetails {
   }
 
   async verifyDOBError(validate, dobErrorText) {
-  if (validate) {
-    await expect(this.dobError).toContainText(dobErrorText);
-  } else {
-    await expect(this.dobError).not.toBeVisible();
+    if (validate) {
+      await expect(this.dobError).toContainText(dobErrorText);
+    } else {
+      await expect(this.dobError).not.toBeVisible();
+    }
   }
-}
-
 
   async verifyGenderError(genderErrorText) {
     await expect(this.genderError).toContainText(genderErrorText);
+  }
+
+  async clickReset() {
+    await this.resetButton.click();
   }
 }
 

@@ -21,6 +21,8 @@ const {
 // | F02-TC11 | Submit with only some fields populated | Appropriate required errors displayed |
 
 const user = personalDetailsTestData.validUser;
+const inValidPersonalDetails = personalDetailsTestData.invalidUserData;
+
 const personalDetailsValidation =
   validationMessages.personalDetailsFormValidation;
 
@@ -47,20 +49,20 @@ test("F02-TC02 - Leave all required fields empty", async ({ page }) => {
   await personalDetailsPage.clickSubmitButton();
 
   await personalDetailsPage.verifyFirstNameError(
-    personalDetailsValidation.firstNameRequired
+    personalDetailsValidation.firstNameRequired,
   );
   await personalDetailsPage.verifyLastNameError(
-    personalDetailsValidation.lastNameRequired
+    personalDetailsValidation.lastNameRequired,
   );
   await personalDetailsPage.verifyPhoneError(
-    personalDetailsValidation.phoneRequired
+    personalDetailsValidation.phoneRequired,
   );
   await personalDetailsPage.verifyDOBError(
     true,
-    personalDetailsValidation.dobRequired
+    personalDetailsValidation.dobRequired,
   );
   await personalDetailsPage.verifyGenderError(
-    personalDetailsValidation.genderRequired
+    personalDetailsValidation.genderRequired,
   );
 });
 
@@ -69,15 +71,17 @@ test("F02-TC03 - Enter invalid phone", async ({ page }) => {
 
   await personalDetailsPage.open();
 
-  await personalDetailsPage.enterFirstNameDetails(firstName);
-  await personalDetailsPage.enterLastNameDetails(lastName);
-  await personalDetailsPage.enterPhoneDetails("abcdefghij");
-  await personalDetailsPage.enterDOBDetails(dob);
+  await personalDetailsPage.enterFirstNameDetails(user.firstName);
+  await personalDetailsPage.enterLastNameDetails(user.lastName);
+  await personalDetailsPage.enterPhoneDetails(
+    inValidPersonalDetails.invalidPhoneNumber,
+  );
+  await personalDetailsPage.enterDOBDetails(user.dob);
   await personalDetailsPage.selectMaleGender();
   await personalDetailsPage.clickSubmitButton();
 
   await personalDetailsPage.verifyPhoneError(
-    personalDetailsValidation.phoneInvalid
+    personalDetailsValidation.phoneInvalid,
   );
 });
 
@@ -85,15 +89,17 @@ test("F02-TC04 - Enter phone with less than 10 digits", async ({ page }) => {
   const personalDetailsPage = new F02_PersonalDetails(page);
 
   await personalDetailsPage.open();
-  await personalDetailsPage.enterFirstNameDetails(firstName);
-  await personalDetailsPage.enterLastNameDetails(lastName);
-  await personalDetailsPage.enterPhoneDetails("987654321");
-  await personalDetailsPage.enterDOBDetails(dob);
+  await personalDetailsPage.enterFirstNameDetails(user.firstName);
+  await personalDetailsPage.enterLastNameDetails(user.lastName);
+  await personalDetailsPage.enterPhoneDetails(
+    inValidPersonalDetails.phoneNumberlessThan10,
+  );
+  await personalDetailsPage.enterDOBDetails(user.dob);
   await personalDetailsPage.selectMaleGender();
   await personalDetailsPage.clickSubmitButton();
 
   await personalDetailsPage.verifyPhoneError(
-    personalDetailsValidation.phoneInvalid
+    personalDetailsValidation.phoneInvalid,
   );
 });
 
@@ -101,42 +107,41 @@ test("F02-TC05 - Enter phone with more than 10 digits", async ({ page }) => {
   const personalDetailsPage = new F02_PersonalDetails(page);
 
   await personalDetailsPage.open();
-  await personalDetailsPage.enterFirstNameDetails(firstName);
-  await personalDetailsPage.enterLastNameDetails(lastName);
-  await personalDetailsPage.enterPhoneDetails("98765432101");
-  await personalDetailsPage.enterDOBDetails(dob);
+  await personalDetailsPage.enterFirstNameDetails(user.firstName);
+  await personalDetailsPage.enterLastNameDetails(user.lastName);
+  await personalDetailsPage.enterPhoneDetails(
+    inValidPersonalDetails.phoneNumberMoreThan10,
+  );
+  await personalDetailsPage.enterDOBDetails(user.dob);
   await personalDetailsPage.selectMaleGender();
   await personalDetailsPage.clickSubmitButton();
 
-  await personalDetailsPage.verifyPhoneError(invalidPhoneErrorMessage);
+  await personalDetailsPage.verifyPhoneError(
+    personalDetailsValidation.phoneInvalid,
+  );
 });
 
 test("F02-TC06 - Enter valid DOB", async ({ page }) => {
   const personalDetailsPage = new F02_PersonalDetails(page);
 
   await personalDetailsPage.open();
-  await personalDetailsPage.enterFirstNameDetails(firstName);
-  await personalDetailsPage.enterLastNameDetails(lastName);
-  await personalDetailsPage.enterPhoneDetails("98765432101");
-  await personalDetailsPage.enterDOBDetails(dob);
+  await personalDetailsPage.enterFirstNameDetails(user.firstName);
+  await personalDetailsPage.enterLastNameDetails(user.lastName);
+  await personalDetailsPage.enterPhoneDetails(user.phone);
+  await personalDetailsPage.enterDOBDetails(user.dob);
   await personalDetailsPage.verifyDOBError(false);
   await personalDetailsPage.selectMaleGender();
   await personalDetailsPage.clickSubmitButton();
-
-  await personalDetailsPage.verifyPhoneError(
-    personalDetailsValidation.phoneInvalid
-  );
 });
 
 test("F02-TC07 - Select Male", async ({ page }) => {
   const personalDetailsPage = new F02_PersonalDetails(page);
 
   await personalDetailsPage.open();
-  await personalDetailsPage.enterFirstNameDetails(firstName);
-  await personalDetailsPage.enterLastNameDetails(lastName);
-  await personalDetailsPage.enterPhoneDetails("98765432101");
-  await personalDetailsPage.enterDOBDetails(dob);
-  await personalDetailsPage.verifyDOBError(false);
+  await personalDetailsPage.enterFirstNameDetails(user.firstName);
+  await personalDetailsPage.enterLastNameDetails(user.lastName);
+  await personalDetailsPage.enterPhoneDetails(user.phone);
+  await personalDetailsPage.enterDOBDetails(user.dob);
 
   await personalDetailsPage.selectMaleGender();
   await expect(personalDetailsPage.maleGenderCheckbox).toHaveValue("male");
@@ -148,14 +153,50 @@ test("F02-TC08 - Select Female", async ({ page }) => {
   const personalDetailsPage = new F02_PersonalDetails(page);
 
   await personalDetailsPage.open();
-  await personalDetailsPage.enterFirstNameDetails(firstName);
-  await personalDetailsPage.enterLastNameDetails(lastName);
-  await personalDetailsPage.enterPhoneDetails("98765432101");
-  await personalDetailsPage.enterDOBDetails(dob);
+  await personalDetailsPage.enterFirstNameDetails(user.womenfirstName);
+  await personalDetailsPage.enterLastNameDetails(user.womenlastName);
+  await personalDetailsPage.enterPhoneDetails(user.phone);
+  await personalDetailsPage.enterDOBDetails(user.dob);
 
   await personalDetailsPage.selectFemaleGender();
   await expect(personalDetailsPage.femaleGenderCheckbox).toHaveValue("female");
   await expect(personalDetailsPage.maleGenderCheckbox).not.toBeChecked();
 
   await personalDetailsPage.clickSubmitButton();
+});
+
+test("F02-TC09 - Select Other", async ({ page }) => {
+  const personalDetailsPage = new F02_PersonalDetails(page);
+
+  await personalDetailsPage.open();
+  await personalDetailsPage.enterFirstNameDetails(user.firstName);
+  await personalDetailsPage.enterLastNameDetails(user.lastName);
+  await personalDetailsPage.enterPhoneDetails(user.phone);
+  await personalDetailsPage.enterDOBDetails(user.dob);
+
+  await personalDetailsPage.selectOtherGender();
+  await expect(personalDetailsPage.otherGenderCheckbox).toHaveValue("other");
+
+  await personalDetailsPage.clickSubmitButton();
+});
+
+test("F02-TC10 - Click Reset", async ({ page }) => {
+  const personalDetailsPage = new F02_PersonalDetails(page);
+
+  await personalDetailsPage.open();
+  await personalDetailsPage.enterFirstNameDetails(user.firstName);
+  await personalDetailsPage.enterLastNameDetails(user.lastName);
+  await personalDetailsPage.enterPhoneDetails(user.phone);
+  await personalDetailsPage.enterDOBDetails(user.dob);
+  await personalDetailsPage.selectMaleGender();
+
+  await personalDetailsPage.clickReset();
+
+  await expect(personalDetailsPage.firstNameInput).toHaveValue("");
+  await expect(personalDetailsPage.lastNameInput).toHaveValue("");
+  await expect(personalDetailsPage.phoneInput).toHaveValue("");
+  await expect(personalDetailsPage.dobInput).toHaveValue("");
+  await expect(personalDetailsPage.maleGenderCheckbox).not.toBeChecked();
+  await expect(personalDetailsPage.femaleGenderCheckbox).not.toBeChecked();
+  await expect(personalDetailsPage.otherGenderCheckbox).not.toBeChecked();
 });
