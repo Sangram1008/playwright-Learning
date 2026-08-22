@@ -4,7 +4,7 @@ const { F02_PersonalDetails } = require("../pageObject/F02-PersonalDetails");
 const { validationMessages } = require("../constants/validationMessages");
 const {
   personalDetailsTestData,
-} = require("../constants/testData/personalDetailsTestData");
+} = require("../testData/personalDetailsTestData");
 
 // | TC ID    | Test case                              | Expected result                       |
 // | -------- | -------------------------------------- | ------------------------------------- |

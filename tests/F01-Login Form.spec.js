@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { F01_LoginPage } = require("../pageObject/F01-LoginPage");
 
-const { loginTestData } = require("../constants/testData/loginTestData");
+const { loginTestData } = require("../testData/loginTestData");
 const { validationMessages } = require("../constants/validationMessages");
 
 // | TC ID    | Test case                       | Expected result                |

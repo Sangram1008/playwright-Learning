@@ -14,6 +14,17 @@ const validationMessages = {
     genderRequired: "Please select your gender.",
     phoneInvalid: "Phone must be exactly 10 digits.",
   },
+
+  secureBankValidation: {
+    username: "Username",
+    password: "Password",
+    rememberMe: "Remember me",
+    secureBank: "SecureBank",
+    signIn: "Sign In",
+    forgotPassword : "Forgot password?",
+    inValidError : "The username or password you entered is incorrect.",
+
+  }
 };
 
 module.exports = { validationMessages };
