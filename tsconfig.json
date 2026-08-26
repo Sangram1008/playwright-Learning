@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node", "@playwright/test"]
+  },
+  "include": [
+    "playwright.config.ts",
+    "constants/**/*.ts",
+    "pageObject/**/*.ts",
+    "testData/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": [
+    "allure-report",
+    "playwright-report",
+    "test-results"
+  ]
+}

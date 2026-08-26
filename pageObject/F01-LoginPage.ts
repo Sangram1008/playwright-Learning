@@ -1,8 +1,18 @@
-const { expect } = require("@playwright/test");
+import { expect, type Locator, type Page } from "@playwright/test";
 
 class F01_LoginPage {
+  readonly page: Page;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginBtn: Locator;
+  readonly loginSuccessMessage: Locator;
+  readonly emailValidation: Locator;
+  readonly passwordValidation: Locator;
+  readonly resetBtn: Locator;
+  readonly emailInputBoxValue: Locator;
+  readonly passwordInputBoxValue: Locator;
 
-  constructor(page) {
+  constructor(page: Page) {
 
     this.page = page;
     this.emailInput = page.locator("input#login-email");
@@ -24,21 +34,21 @@ class F01_LoginPage {
     await this.page.goto("https://qaplayground.com/practice/forms");
   }
 
-  async loginData(email, password) {
+  async loginData(email: string, password: string) {
     await this.emailInput.type(email);
     await this.passwordInput.type(password);
     await this.loginBtn.click();
   }
 
-  async loginSuccess(successMessageText) {
+  async loginSuccess(successMessageText: string) {
     await expect(this.loginSuccessMessage).toContainText(successMessageText);
   }
 
-  async verifyEmailValidation(emailValidationText) {
+  async verifyEmailValidation(emailValidationText: string) {
     await expect(this.emailValidation).toContainText(emailValidationText);
   }
 
-  async verifyPasswordValidation(passwordValidationText) {
+  async verifyPasswordValidation(passwordValidationText: string) {
     await expect(this.passwordValidation).toContainText(passwordValidationText);
   }
 
@@ -46,13 +56,13 @@ class F01_LoginPage {
     await this.resetBtn.click();
   }
 
-  async getEmailBoxValue(emailValue) {
+  async getEmailBoxValue(emailValue: string) {
     await expect(this.emailInputBoxValue).toHaveValue(emailValue);
   }
 
-  async getPasswordBoxValue(passwordValue) {
+  async getPasswordBoxValue(passwordValue: string) {
     await expect(this.passwordInputBoxValue).toHaveValue(passwordValue);
   }
 }
 
-module.exports = { F01_LoginPage };
+export { F01_LoginPage };

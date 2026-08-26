@@ -27,4 +27,4 @@ const validationMessages = {
   }
 };
 
-module.exports = { validationMessages };
+export { validationMessages };

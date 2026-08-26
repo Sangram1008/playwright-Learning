@@ -4,4 +4,4 @@ const secureBankTestData = {
    invalidUser: "san",
 };
 
-module.exports = { secureBankTestData } 
+export { secureBankTestData };

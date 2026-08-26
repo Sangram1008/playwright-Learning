@@ -2,19 +2,21 @@
   "name": "playwright-learning",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
-    "allTestCase" : "npx playwright test",
-    "test:secureBank": "playwright test tests/SecureBank"
+    "allTestCase": "npx playwright test",
+    "test:secureBank": "playwright test tests/SecureBank",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
+    "@playwright/test": "^1.55.0",
     "@types/node": "^26.1.2",
     "allure-commandline": "^2.43.0",
-    "allure-playwright": "^3.11.0"
+    "allure-playwright": "^3.3.0",
+    "typescript": "^5.9.2"
   }
 }

@@ -14,4 +14,4 @@ const personalDetailsTestData = {
   },
 };
 
-module.exports = { personalDetailsTestData };
+export { personalDetailsTestData };

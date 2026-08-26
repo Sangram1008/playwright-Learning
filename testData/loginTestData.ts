@@ -4,4 +4,4 @@ const loginTestData = {
   invalidEmail: "san",
 };
 
-module.exports = { loginTestData };
+export { loginTestData };

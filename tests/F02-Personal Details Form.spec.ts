@@ -1,10 +1,8 @@
-const { test, expect } = require("@playwright/test");
+import { expect, test } from "@playwright/test";
 
-const { F02_PersonalDetails } = require("../pageObject/F02-PersonalDetails");
-const { validationMessages } = require("../constants/validationMessages");
-const {
-  personalDetailsTestData,
-} = require("../testData/personalDetailsTestData");
+import { F02_PersonalDetails } from "../pageObject/F02-PersonalDetails";
+import { validationMessages } from "../constants/validationMessages";
+import { personalDetailsTestData } from "../testData/personalDetailsTestData";
 
 // | TC ID    | Test case                              | Expected result                       |
 // | -------- | -------------------------------------- | ------------------------------------- |

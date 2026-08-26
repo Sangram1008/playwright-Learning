@@ -1,5 +1,4 @@
-// @ts-check
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig } from "@playwright/test";
 
 /**
  * @see https://playwright.dev/docs/test-configuration
@@ -15,7 +14,7 @@ export default defineConfig({
 
   reporter: [
     ["line"],
-    ["allure-playwright"]
+    ["allure-playwright"],
   ],
 
   use: {

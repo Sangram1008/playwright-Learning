@@ -1,7 +1,24 @@
-const { expect } = require("@playwright/test");
+import { expect, type Locator, type Page } from "@playwright/test";
 
 class F02_PersonalDetails {
-  constructor(page) {
+  readonly page: Page;
+  readonly firstNameInput: Locator;
+  readonly lastNameInput: Locator;
+  readonly phoneInput: Locator;
+  readonly dobInput: Locator;
+  readonly maleGenderCheckbox: Locator;
+  readonly femaleGenderCheckbox: Locator;
+  readonly otherGenderCheckbox: Locator;
+  readonly submitButton: Locator;
+  readonly resetButton: Locator;
+  readonly getSuccessDetails: Locator;
+  readonly firstNameError: Locator;
+  readonly lastNameError: Locator;
+  readonly phoneError: Locator;
+  readonly dobError: Locator;
+  readonly genderError: Locator;
+
+  constructor(page: Page) {
     this.page = page;
 
     this.firstNameInput = page.locator("input#firstName");
@@ -26,19 +43,19 @@ class F02_PersonalDetails {
     await this.page.goto("https://qaplayground.com/practice/forms");
   }
 
-  async enterFirstNameDetails(firstNamer) {
+  async enterFirstNameDetails(firstNamer: string) {
     await this.firstNameInput.fill(firstNamer);
   }
 
-  async enterLastNameDetails(lastNamer) {
+  async enterLastNameDetails(lastNamer: string) {
     await this.lastNameInput.fill(lastNamer);
   }
 
-  async enterPhoneDetails(phoneNumber) {
+  async enterPhoneDetails(phoneNumber: string) {
     await this.phoneInput.fill(phoneNumber);
   }
 
-  async enterDOBDetails(dob) {
+  async enterDOBDetails(dob: string) {
     await this.dobInput.fill(dob);
   }
 
@@ -58,23 +75,23 @@ class F02_PersonalDetails {
     await this.submitButton.click();
   }
 
-  async getSuceessDetails(successText) {
+  async getSuceessDetails(successText: string) {
     await expect(this.getSuccessDetails).toContainText(successText);
   }
 
-  async verifyFirstNameError(firstNameErrorText) {
+  async verifyFirstNameError(firstNameErrorText: string) {
     await expect(this.firstNameError).toContainText(firstNameErrorText);
   }
 
-  async verifyLastNameError(lastNameErrorText) {
+  async verifyLastNameError(lastNameErrorText: string) {
     await expect(this.lastNameError).toContainText(lastNameErrorText);
   }
 
-  async verifyPhoneError(phoneErrorText) {
+  async verifyPhoneError(phoneErrorText: string) {
     await expect(this.phoneError).toContainText(phoneErrorText);
   }
 
-  async verifyDOBError(validate, dobErrorText) {
+  async verifyDOBError(validate: boolean, dobErrorText = "") {
     if (validate) {
       await expect(this.dobError).toContainText(dobErrorText);
     } else {
@@ -82,7 +99,7 @@ class F02_PersonalDetails {
     }
   }
 
-  async verifyGenderError(genderErrorText) {
+  async verifyGenderError(genderErrorText: string) {
     await expect(this.genderError).toContainText(genderErrorText);
   }
 
@@ -91,4 +108,4 @@ class F02_PersonalDetails {
   }
 }
 
-module.exports = { F02_PersonalDetails };
+export { F02_PersonalDetails };

@@ -1,4 +1,4 @@
-const { test, expect } = require("@playwright/test");
+import { expect, test } from "@playwright/test";
 
 const url = "https://rahulshettyacademy.com/client";
 const email = "johnjoe123@gmail.com";
@@ -89,12 +89,12 @@ test("@Webst Client App login", async ({ page }) => {
 
     for (let i = 0; i < await rows.count(); ++i) {
         const rowOrderId = await rows.nth(i).locator("th").textContent();
-        if (getOrderText.includes(rowOrderId)) {
+        if (getOrderText?.includes(rowOrderId ?? "")) {
             await rows.nth(i).locator("button").first().click();
             break;
         }
     }
     const orderIdDetails = await page.locator(".col-text").textContent();
-    expect(getOrderText.includes(orderIdDetails)).toBeTruthy();
+    expect(getOrderText?.includes(orderIdDetails ?? "")).toBeTruthy();
 
 });
