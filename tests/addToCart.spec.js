@@ -10,7 +10,7 @@ const lastName = "Joe";
 const phoneNumber = "9876543210";
 
 
-test.only("@Webst Client App login", async ({ page }) => {
+test("@Webst Client App login", async ({ page }) => {
 
     await page.goto(url);
 
