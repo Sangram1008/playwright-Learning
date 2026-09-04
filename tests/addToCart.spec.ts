@@ -73,7 +73,7 @@ test("@Webst Client App login", async ({ page }) => {
 
     await placeOrder.click();
 
-    const getSuccessOrderPage = page.locator(".hero-primary");
+    const getSuccessOrderPage = page.locator("td .hero-primary");
     expect(getSuccessOrderPage).toHaveText(" Thankyou for the order. ");
 
     const getOrderId = page.locator(".em-spacer-1 .ng-star-inserted");
