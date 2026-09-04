@@ -72,6 +72,7 @@ test("@Webst Client App login", async ({ page }) => {
     await expect(placeOrder).toBeEnabled();
 
     await placeOrder.click();
+    await page.waitForLoadState('domcontentloaded');
 
     const getSuccessOrderPage = page.locator("td .hero-primary");
     expect(getSuccessOrderPage).toBeVisible();
